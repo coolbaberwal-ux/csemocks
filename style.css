@@ -44,7 +44,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 body {
   background-color: var(--bg-body);
   color: var(--text-primary);
@@ -54,6 +54,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
 }
 
 .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; width: 100%; }
@@ -72,19 +73,24 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 74px;
+  gap: 12px;
+  min-height: 74px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 .logo-anchor {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
   color: var(--text-primary);
+  min-width: 0;
 }
 .logo-text {
   font-size: 1.3rem;
   font-weight: 900;
   letter-spacing: -0.03em;
+  white-space: nowrap;
 }
 .logo-tag {
   font-size: 0.68rem;
@@ -95,6 +101,7 @@ body {
   border-radius: 4px;
   border: 1px solid rgba(217, 119, 6, 0.3);
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .nav-links {
   display: flex;
@@ -108,8 +115,16 @@ body {
   font-size: 0.92rem;
   font-weight: 600;
   transition: var(--transition);
+  white-space: nowrap;
 }
 .nav-link:hover, .nav-link.active { color: var(--brand-blue); }
+
+#navAuthSlot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
 
 .btn-theme {
   background: var(--bg-card);
@@ -117,6 +132,7 @@ body {
   color: var(--text-primary);
   width: 40px;
   height: 40px;
+  min-width: 40px;
   border-radius: 8px;
   cursor: pointer;
   display: flex;
@@ -135,10 +151,12 @@ body {
   text-decoration: none;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   cursor: pointer;
   border: 1px solid transparent;
   transition: var(--transition);
+  text-align: center;
 }
 .btn-cta-gold {
   background: linear-gradient(135deg, #b45309, #d97706);
@@ -185,9 +203,10 @@ body {
   font-weight: 800;
   text-transform: uppercase;
   margin-bottom: 22px;
+  max-width: 100%;
 }
 .hero h1 {
-  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-size: clamp(1.85rem, 4.5vw, 3.6rem);
   font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1.18;
@@ -195,7 +214,7 @@ body {
 }
 .hero p {
   color: var(--text-secondary);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   max-width: 720px;
   margin: 0 auto 34px;
 }
@@ -207,6 +226,7 @@ body {
   overflow-x: auto;
   padding: 24px 0 16px;
   scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
 }
 .tab-institute {
   background: var(--bg-surface);
@@ -219,6 +239,7 @@ body {
   white-space: nowrap;
   cursor: pointer;
   transition: var(--transition);
+  flex-shrink: 0;
 }
 .tab-institute:hover { border-color: var(--brand-blue); color: var(--text-primary); }
 .tab-institute.active {
@@ -231,20 +252,22 @@ body {
 /* Grid Cards */
 .grid-tests {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 26px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
   margin: 30px 0 80px;
 }
 .card-test {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  padding: 28px;
+  padding: 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-shadow: var(--shadow-card);
   transition: var(--transition);
+  min-width: 0;
+  word-wrap: break-word;
 }
 .card-test:hover {
   transform: translateY(-5px);
@@ -265,6 +288,7 @@ body {
   font-weight: 800;
   padding: 4px 10px;
   border-radius: 6px;
+  white-space: nowrap;
 }
 .status-free { background: rgba(5, 150, 105, 0.12); color: var(--success); border: 1px solid rgba(5, 150, 105, 0.3); }
 .status-pro { background: rgba(220, 38, 38, 0.12); color: var(--danger); border: 1px solid rgba(220, 38, 38, 0.3); }
@@ -278,6 +302,7 @@ body {
 }
 .pricing-card {
   max-width: 520px;
+  width: 100%;
   margin: 36px auto 0;
   background: var(--bg-card);
   border: 2px solid var(--border-color);
@@ -430,10 +455,58 @@ body {
   transform: translateY(-4px);
 }
 
-@media (max-width: 900px) {
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 600px) {
-  .footer-grid { grid-template-columns: 1fr; }
+/* ================= Responsive Breakpoints ================= */
+@media (max-width: 960px) {
   .nav-links { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 600px) {
+  .container { padding: 0 16px; }
+
+  /* Header / Nav */
+  .nav-content { min-height: 62px; }
+  .logo-anchor svg { width: 30px; height: 30px; flex-shrink: 0; }
+  .logo-text { font-size: 1.05rem; }
+  .logo-tag { display: none; }
+  .btn-theme { width: 36px; height: 36px; min-width: 36px; }
+  #navAuthSlot .btn-cta { padding: 7px 12px; font-size: 0.8rem; }
+  #navAuthSlot span { display: none; }
+
+  /* Hero */
+  .hero { padding: 48px 0 40px; }
+  .hero-badge { font-size: 0.72rem; padding: 5px 12px; }
+  .hero p { font-size: 0.96rem; margin-bottom: 26px; }
+  #heroCtaSlot { flex-direction: column; align-items: stretch; }
+  #heroCtaSlot .btn-cta { width: 100%; }
+
+  /* Catalog & Cards */
+  .search-input { max-width: 100% !important; }
+  .institute-tabs { padding: 18px 0 10px; gap: 8px; }
+  .tab-institute { padding: 8px 14px; font-size: 0.82rem; }
+  .grid-tests {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 20px 0 50px;
+  }
+  .card-test { padding: 20px; }
+
+  /* Pricing */
+  .pricing-section { padding: 56px 0; }
+  .pricing-card { padding: 24px 18px; border-radius: 16px; }
+  .pricing-price { font-size: 2.5rem; }
+  .qr-container { width: 180px; height: 180px; }
+
+  /* Footer */
+  .site-footer { padding: 48px 0 24px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; margin-bottom: 32px; }
+  .copyright-area { flex-direction: column; align-items: flex-start; gap: 8px; }
+
+  /* Back to Top */
+  .back-to-top {
+    bottom: 18px;
+    right: 18px;
+    width: 42px;
+    height: 42px;
+  }
 }

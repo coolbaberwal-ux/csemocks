@@ -14,6 +14,27 @@ export const institutes = [
   { id: "gs-score", name: "GS Score" }
 ];
 
+/**
+ * CUSTOM BUTTON TEXT PER INSTITUTE
+ * Change or add any institute id here to override "Start Online Mock →"
+ * for all accessible tests of that institute.
+ */
+export const instituteButtonText = {
+  "vision-ias": "Start Online Mock →",
+  "forum-ias": "Start Online Mock →",
+  "insights-ias": "Start Online Mock →",
+  "vajiram-ravi": "Start Online Mock →",
+  "gs-score": "Start Online Mock →"
+};
+
+/**
+ * Default button texts when no per-test or per-institute override is set.
+ */
+export const defaultButtonText = {
+  unlocked: "Start Online Mock →",
+  locked: "🔒 Login to Access Pro Test"
+};
+
 export const testModules = [
   // ================= Vision IAS =================
   {
@@ -27,6 +48,7 @@ export const testModules = [
     duration: 120,
     isFree: true, // Free Test 1
     url: "/tests/free/vision-ias-prelims-test-series-2027-01-15601.html"
+    // buttonText: "Any Text I Want →" // <-- Optional per-test override
   },
   {
     id: "v-02",
@@ -46,7 +68,7 @@ export const testModules = [
     instituteLabel: "Vision IAS",
     targetYear: "2027",
     title: "Vision IAS Prelims 2027: GENERAL STUDIES (P) 2027 - Test 03 - 15603",
-    desc: "This test is for UPSC Civil Services preliminary preparation, assessing Indian and physical geography, climate, national schemes, and recent current affairs.   ",
+    desc: "This test is for UPSC Civil Services preliminary preparation, assessing Indian and physical geography, climate, national schemes, and recent current affairs.",
     questions: 100,
     duration: 120,
     isFree: false, // Paid
@@ -64,6 +86,7 @@ export const testModules = [
     questions: 0,
     duration: 0,
     isFree: true, // Free Test 1
+    buttonText: "View Schedule →", // Custom label for this card only
     url: "/tests/free/forum-ias-pts-2027-batch-5-upsc-prelims-test-series-schedule.html"
   },
   {
@@ -98,10 +121,11 @@ export const testModules = [
     instituteLabel: "Vajiram & Ravi",
     targetYear: "2028",
     title: "Vajiram & Ravi PowerUp Prelims 2027 Brochure",
-    desc: "This brochure outlines the Batch 1 test series schedule, featuring 30 structured tests, syllabus coverage, and AI-driven performance analytics for UPSC CSE aspirants.   ",
+    desc: "This brochure outlines the Batch 1 test series schedule, featuring 30 structured tests, syllabus coverage, and AI-driven performance analytics for UPSC CSE aspirants.",
     questions: 100,
     duration: 120,
     isFree: true, // Free Test 1
+    buttonText: "View Brochure →", // Custom label for this card only
     url: "/tests/free/vajiram-and-ravi-2027-batch-1-upsc-prelims-power-up-test-series-schedule.html"
   },
   {

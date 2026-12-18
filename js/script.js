@@ -1,4 +1,4 @@
-import { institutes, testModules } from './institute-data.js';
+import { institutes, instituteButtonText, defaultButtonText, testModules } from './institute-data.js';
 import { isUserLoggedIn, getCurrentUser, logoutCandidate } from './auth-engine.js';
 
 let activeInstitute = "all";
@@ -18,9 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
  */
 function initThemeEngine() {
   const toggleBtn = document.getElementById("themeToggle");
-  // Default to light if no theme has been selected previously
   const storedTheme = localStorage.getItem("csemocks_theme") || "light";
-  
+
   document.documentElement.setAttribute("data-theme", storedTheme);
   updateThemeIcon(storedTheme);
 
@@ -38,7 +37,7 @@ function initThemeEngine() {
 function updateThemeIcon(theme) {
   const toggleBtn = document.getElementById("themeToggle");
   if (!toggleBtn) return;
-  toggleBtn.innerHTML = theme === "dark" 
+  toggleBtn.innerHTML = theme === "dark"
     ? `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
     : `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
 }
@@ -69,10 +68,20 @@ function initBackToTopEngine() {
 function initUserStatus() {
   const navAuthSlot = document.getElementById("navAuthSlot");
   const pricingSection = document.getElementById("pricingSection");
+  const heroCtaSlot = document.getElementById("heroCtaSlot");
 
   if (isUserLoggedIn()) {
     const user = getCurrentUser();
     if (pricingSection) pricingSection.style.display = "none";
+
+    // Swap hero buttons for logged-in candidates
+    if (heroCtaSlot) {
+      heroCtaSlot.innerHTML = `
+        <a href="#institutes" class="btn-cta btn-cta-gold">Go to My Tests &rarr;</a>
+        <a href="/blog/" class="btn-cta btn-cta-blue">Editorial &amp; Strategy</a>
+      `;
+    }
+
     if (navAuthSlot) {
       navAuthSlot.innerHTML = `
         <span style="font-size:0.85rem; font-weight:700; color:var(--brand-gold);">Hello, ${user ? user.name.split(' ')[0] : 'Aspirant'}</span>
@@ -85,6 +94,13 @@ function initUserStatus() {
       navAuthSlot.innerHTML = `<a href="/login.html" class="btn-cta btn-cta-ghost">Aspirant Login</a>`;
     }
   }
+}
+
+function getButtonLabel(test, unlocked) {
+  if (!unlocked) return test.lockedButtonText || defaultButtonText.locked;
+  if (test.buttonText) return test.buttonText;
+  if (instituteButtonText[test.institute]) return instituteButtonText[test.institute];
+  return defaultButtonText.unlocked;
 }
 
 function renderInstituteTabs() {
@@ -135,6 +151,8 @@ function renderTestsGrid() {
 
   grid.innerHTML = filtered.map(test => {
     const unlocked = loggedIn || test.isFree;
+    const btnLabel = getButtonLabel(test, unlocked);
+
     return `
       <div class="card-test">
         <div>
@@ -153,9 +171,9 @@ function renderTestsGrid() {
           </div>
         </div>
         <div>
-          ${unlocked 
-            ? `<a href="${test.url}" class="btn-cta btn-cta-gold" style="width: 100%; justify-content: center;">Start Online Mock &rarr;</a>`
-            : `<a href="/login.html" class="btn-cta btn-cta-ghost" style="width: 100%; justify-content: center;">🔒 Login to Access Pro Test</a>`
+          ${unlocked
+            ? `<a href="${test.url}" class="btn-cta btn-cta-gold" style="width: 100%; justify-content: center;">${btnLabel}</a>`
+            : `<a href="/login.html" class="btn-cta btn-cta-ghost" style="width: 100%; justify-content: center;">${btnLabel}</a>`
           }
         </div>
       </div>
