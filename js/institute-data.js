@@ -74,6 +74,18 @@ export const testModules = [
     isFree: false, // Paid
     url: "/tests/paid/vision-ias-prelims-test-series-2027-test-03-15603.html"
   },
+{
+    id: "v-04",
+    institute: "vision-ias",
+    instituteLabel: "Vision IAS",
+    targetYear: "2027",
+    title: "Vision IAS Prelims 2027: GENERAL STUDIES (P) 2027 - Test 04 - 15604",
+    desc: "This test is for Indian and World Geography, Human Settlements, Mineral and Energy Resources, Population Demographics, Agriculture, and Current Affairs.",
+    questions: 100,
+    duration: 120,
+    isFree: false, // Paid
+    url: "/tests/paid/vision-ias-prelims-test-series-2027-test-04-15604.html"
+  },
 
   // ================= ForumIAS =================
   {
