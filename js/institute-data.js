@@ -86,6 +86,18 @@ export const testModules = [
     isFree: false, // Paid
     url: "/tests/paid/vision-ias-prelims-test-series-2027-test-04-15604.html"
   },
+  {
+    id: "v-05",
+    institute: "vision-ias",
+    instituteLabel: "Vision IAS",
+    targetYear: "2027",
+    title: "Vision IAS Prelims 2027: GENERAL STUDIES (P) 2027 - Test 05 - 6314",
+    desc: "This 200-mark General Studies Prelims mock test contains 100 multiple-choice questions focusing heavily on ancient and medieval Indian history, art, and culture, alongside current affairs, science, environment, and governance.",
+    questions: 100,
+    duration: 120,
+    isFree: false, // Paid
+    url: "/tests/paid/vision-ias-prelims-test-series-2027-test-05-15605.html"
+  },
 
   // ================= ForumIAS =================
   {
