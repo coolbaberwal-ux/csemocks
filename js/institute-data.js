@@ -96,7 +96,7 @@ export const testModules = [
     questions: 100,
     duration: 120,
     isFree: false, // Paid
-    url: "/tests/paid/vision-ias-prelims-test-series-2027-test-05-15605.html"
+    url: "/tests/paid/vision-ias-prelims-test-series-2027-test-05-6314.html"
   },
 
   // ================= ForumIAS =================
